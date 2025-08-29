@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SAIL-CET Portal Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(images/kala.JPG);
+      background-size:cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .sail-login-container {
+      background: rgb(143, 203, 242);
+      padding: 2.5rem;
+      border-radius: 300px;
+      box-shadow: 0 0 100px rgba(0,0,0,0.1);
+      width: 440px;
+      text-align: center;
+    }
+
+    .sail-login-container img {
+      width: 150px;
+      margin-bottom: 0rem;
+    }
+
+    .sail-login-container input[type="text"],
+    .sail-login-container input[type="password"] {
+      width: 80%;
+      padding: 8px;
+      margin: 7px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 1rem 0;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .captcha-text {
+      width: auto;
+      padding: 6px 10px;
+      font-weight: bold;
+      font-size: 1.1em;
+      font-family: monospace;
+      letter-spacing: 3px;
+      border-radius: 5px;
+      color: #fff;
+      user-select: none;
+      transform: rotate(-1deg);
+      text-align: center;
+    }
+
+    .captcha-row input[type="text"] {
+      width: 40%;
+      padding: 6px;
+    }
+
+    .refresh-btn {
+      background-color: #005a9c;
+      color: white;
+      padding: 5px 8px;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 0.8em;
+      transition: background 0.3s;
+    }
+
+    .refresh-btn:hover {
+      background-color: #004080;
+    }
+
+    .login-btn {
+      width: 40%;
+      background-color: #005a9c;
+      color: white;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-btn:hover {
+      background-color: #004080;
+    }
+
+    .forgot-para {
+      margin-top: 10px;
+      font-size: 0.85em;
+    }
+
+    .forgot-para a {
+      color: #005a9c;
+      text-decoration: none;
+    }
+
+    .copyright {
+      font-size: 0.7em;
+      margin-top: 15px;
+      color: #888;
+    }
+
+    .error-message {
+      color: red;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="sail-login-container">
+    <img src="images/laga2.PNG" alt="Profile Logo" class="logo">
+    
+    <?php if (!empty($error)): ?>
+      <div class="error-message"><?php echo htmlspecialchars($error); ?></div>
+    <?php endif; ?>
+
+    <form method="post" onsubmit="return checkCaptcha();">
+      <input type="text" id="txtUid" name="txtUid" placeholder="SAIL PNo." required>
+      <input type="password" id="txtPwd" name="txtPwd" placeholder="Password" required>
+
+      <div class="captcha-row">
+        <div class="captcha-text" id="captchaText">A1B2C</div>
+        <input type="text" id="captchaInput" placeholder="Enter Captcha" required>
+        <button type="button" class="refresh-btn" onclick="refreshCaptcha()">⟳</button>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="forgot-para">
+      <a href="https://cetapps.in/webportal/Forgotpwd.aspx">Forgot Your Password?</a>
+    </div>
+
+    <div class="copyright">
+      <p>Designed &amp; Powered by SRIT, Bangalore</p>
+    </div>
+  </div>
+
+  <script>
+    function generateCaptcha(length = 5) {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let result = "";
+      for (let i = 0; i < length; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
+
+    function getRandomColor() {
+      const colors = ['#2b5797', '#ff5e57', '#00a859', '#ff9800', '#673ab7', '#009688'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    let captchaValue = "";
+
+    function refreshCaptcha() {
+      captchaValue = generateCaptcha();
+      const captchaBox = document.getElementById("captchaText");
+      captchaBox.textContent = captchaValue;
+      captchaBox.style.backgroundColor = getRandomColor();
+    }
+
+    function checkCaptcha() {
+      const userInput = document.getElementById("captchaInput").value.trim().toUpperCase();
+      if (userInput === captchaValue) {
+        return true;
+      } else {
+        alert("Captcha incorrect. Please try again.");
+        refreshCaptcha();
+        return false;
+      }
+    }
+
+    window.onload = refreshCaptcha;
+  </script>
+</body>
+</html>
